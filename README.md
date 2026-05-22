@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="logo.svg" alt="Battery Array Card" width="128" height="128" />
+
 # Battery Array Card
 
 A Home Assistant custom Lovelace card that visualizes one or more battery banks. Each battery becomes a row showing its state-of-charge as a Font Awesome battery glyph (level chosen by SOC %), a fill bar, the active charge/discharge wattage, and a bolt (charging) or down-arrow (discharging) overlay.

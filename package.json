@@ -1,0 +1,36 @@
+{
+  "name": "battery-array-card",
+  "version": "1.0.0",
+  "description": "Home Assistant Lovelace card for visualizing battery banks: state-of-charge and charge/discharge power",
+  "main": "dist/battery-array-card.js",
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c",
+    "watch": "rollup -c --watch",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "home-assistant",
+    "lovelace",
+    "custom-card",
+    "hacs",
+    "battery",
+    "soc",
+    "energy"
+  ],
+  "author": "Martin Bens <martin.bens@it-bens.de>",
+  "license": "MIT",
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^28.0.1",
+    "@rollup/plugin-node-resolve": "^15.3.0",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^12.1.1",
+    "rollup": "^4.27.0",
+    "tslib": "^2.8.1",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "custom-card-helpers": "^1.9.0",
+    "lit": "^3.2.1"
+  }
+}

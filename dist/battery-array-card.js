@@ -193,7 +193,7 @@ function t(t,e,i,o){var s,n=arguments.length,r=n<3?e:null===o?o=Object.getOwnPro
         style="stroke: ${Ut}"
         stroke-width="1.25"
       />
-    `}_renderBattery(t,e,i){const{soc:o,charging:s,discharging:n,watts:r,offline:a}=this._batteryState(t,e),c=t.color??this._socColor(o),l=!a&&(s||n),h=a?"var(--disabled-text-color, #7a7a85)":c,d=a?.6:l?1:.82,p=i+28,u=i+58,_=a?zt:Nt,f=a?"OFFLINE":s?"CHARGING":n?"DISCHARGING":"IDLE",m=a?Rt:l?c:Rt,g=a?Rt:c,$=a?"—":String(Math.round(o)),y=a?0:Math.min(1,Math.max(0,o/100)),v=r>=1e3,b=v?(r/1e3).toFixed(2):String(Math.round(r)),x=v?" kW":" W",A=this._actionTarget(t,t.soc_entity),w=q`
+    `}_renderBattery(t,e,i){const{soc:o,charging:s,discharging:n,watts:r,offline:a}=this._batteryState(t,e),c=t.color??this._socColor(o),l=!a&&(s||n),h=a?"var(--disabled-text-color, #7a7a85)":c,d=a?.6:l?1:.82,p=i+28,u=p+11.25,_=a?zt:Nt,f=a?"OFFLINE":s?"CHARGING":n?"DISCHARGING":"IDLE",m=a?Rt:l?c:Rt,g=a?Rt:c,$=a?"—":String(Math.round(o)),y=a?0:Math.min(1,Math.max(0,o/100)),v=r>=1e3,b=v?(r/1e3).toFixed(2):String(Math.round(r)),x=v?" kW":" W",A=this._actionTarget(t,t.soc_entity),w=q`
       <svg
         class="batt-icon"
         x=${30}
@@ -222,8 +222,8 @@ function t(t,e,i,o){var s,n=arguments.length,r=n<3?e:null===o?o=Object.getOwnPro
               />
             `:q``}
 
-      ${!a&&s?this._renderOverlay("0 0 448 512","M338.8-9.9c11.9 8.6 16.3 24.2 10.9 37.8L271.3 224 416 224c13.5 0 25.5 8.4 30.1 21.1s.7 26.9-9.6 35.5l-288 240c-11.3 9.4-27.4 9.9-39.3 1.3s-16.3-24.2-10.9-37.8L176.7 288 32 288c-13.5 0-25.5-8.4-30.1-21.1s-.7-26.9 9.6-35.5l288-240c11.3-9.4 27.4-9.9 39.3-1.3z",82,u,c):q``}
-      ${!a&&n?this._renderOverlay("0 0 384 512","M214.6 470.6c-12.5 12.5-32.8 12.5-45.3 0l-160-160c-9.2-9.2-11.9-22.9-6.9-34.9S19.1 256 32 256l96 0 0-176c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 176 96 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-160 160z",82,u,c):q``}
+      ${!a&&s?this._renderOverlay("0 0 448 512","M338.8-9.9c11.9 8.6 16.3 24.2 10.9 37.8L271.3 224 416 224c13.5 0 25.5 8.4 30.1 21.1s.7 26.9-9.6 35.5l-288 240c-11.3 9.4-27.4 9.9-39.3 1.3s-16.3-24.2-10.9-37.8L176.7 288 32 288c-13.5 0-25.5-8.4-30.1-21.1s-.7-26.9 9.6-35.5l288-240c11.3-9.4 27.4-9.9 39.3-1.3z",48.25,u,c):q``}
+      ${!a&&n?this._renderOverlay("0 0 384 512","M214.6 470.6c-12.5 12.5-32.8 12.5-45.3 0l-160-160c-9.2-9.2-11.9-22.9-6.9-34.9S19.1 256 32 256l96 0 0-176c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 176 96 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-160 160z",48.25,u,c):q``}
 
       <text
         x=${154}
@@ -322,12 +322,12 @@ function t(t,e,i,o){var s,n=arguments.length,r=n<3?e:null===o?o=Object.getOwnPro
             `:w}
       ${E}
     `}_renderOverlay(t,e,i,o,s){return q`
-      <circle cx=${i} cy=${o} r=${17} style="fill: ${Nt}" />
+      <circle cx=${i} cy=${o} r=${9} style="fill: ${Nt}" />
       <svg
-        x=${i-10}
-        y=${o-10}
-        width=${20}
-        height=${20}
+        x=${i-5.5}
+        y=${o-5.5}
+        width=${11}
+        height=${11}
         viewBox=${t}
         preserveAspectRatio="xMidYMid meet"
       >

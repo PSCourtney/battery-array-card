@@ -310,8 +310,14 @@ export class BatteryArrayCard extends LitElement implements LovelaceCard {
     const iconOpacity = offline ? 0.6 : active ? 1 : 0.82;
 
     const iconY = y0 + ICON_TOP;
-    const iconCx = PAD_X + ICON_W / 2;
-    const iconCy = y0 + ROW_H / 2;
+    // The battery glyph (viewBox 576×512) is height-fit into the icon box, so it
+    // renders centred horizontally. Place the charge/discharge badge on the
+    // body's top-left corner so it reads like a corner badge rather than sitting
+    // across the middle of the glyph.
+    const battScale = ICON_H / 512;
+    const battLeft = PAD_X + (ICON_W - 576 * battScale) / 2;
+    const badgeCx = battLeft;
+    const badgeCy = iconY + 96 * battScale;
 
     const nameColor = offline ? COLORS.sub : COLORS.text;
     const stateLabel = offline
@@ -375,8 +381,8 @@ export class BatteryArrayCard extends LitElement implements LovelaceCard {
           ? this._renderOverlay(
               ICON_BOLT_VIEWBOX,
               ICON_BOLT_PATH,
-              iconCx,
-              iconCy,
+              badgeCx,
+              badgeCy,
               accent,
             )
           : svg``
@@ -386,8 +392,8 @@ export class BatteryArrayCard extends LitElement implements LovelaceCard {
           ? this._renderOverlay(
               ICON_ARROW_DOWN_VIEWBOX,
               ICON_ARROW_DOWN_PATH,
-              iconCx,
-              iconCy,
+              badgeCx,
+              badgeCy,
               accent,
             )
           : svg``
@@ -516,8 +522,9 @@ export class BatteryArrayCard extends LitElement implements LovelaceCard {
     `;
   }
 
-  // Small charging/discharging badge centred on the battery glyph. Drawn over a
-  // dark backing disc so it stays legible against the (accent-coloured) battery.
+  // Small charging/discharging badge pinned to the battery glyph's top-left
+  // corner. Drawn over a dark backing disc so it stays legible against the
+  // (accent-coloured) battery.
   private _renderOverlay(
     viewBox: string,
     path: string,
@@ -525,8 +532,8 @@ export class BatteryArrayCard extends LitElement implements LovelaceCard {
     cy: number,
     accent: string,
   ): SVGTemplateResult {
-    const r = 17;
-    const inner = 20;
+    const r = 9;
+    const inner = 11;
     return svg`
       <circle cx=${cx} cy=${cy} r=${r} style="fill: ${COLORS.text}" />
       <svg

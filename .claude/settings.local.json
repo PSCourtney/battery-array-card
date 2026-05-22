@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /d D:\\\\Development\\\\Energy\\\\BatteryArray)",
+      "Bash(dir /s /b)",
+      "Bash(findstr /v \"node_modules .git\\\\\\\\\")",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "PowerShell(Get-Command *)",
+      "PowerShell(git *)"
+    ]
+  }
+}

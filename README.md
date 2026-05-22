@@ -1,6 +1,9 @@
 <div align="center">
 
 <img src="logo.svg" alt="Battery Array Card" width="128" height="128" />
+</br>
+<img src="https://i.ibb.co/Xkk66y4W/Screenshot-2026-05-22-161934.jpg" alt="Battery Array Card"  />
+
 
 # Battery Array Card
 

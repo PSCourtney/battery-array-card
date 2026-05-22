@@ -304,7 +304,18 @@ export class BatteryArrayCard extends LitElement implements LovelaceCard {
     // Explicit per-battery colour wins; otherwise the accent is derived from
     // SOC. Idle batteries keep the SOC colour (just slightly dimmed) so charge
     // level still reads at a glance; only offline collapses to grey.
-    const accent = b.color ?? this._socColor(soc);
+    // Card-level per-state accent overrides (charging/discharging/idle). When
+    // set they colour the whole row for batteries in that state; an explicit
+    // per-battery `color` still wins, and SOC traffic-light remains the
+    // fallback when neither is configured.
+    const stateAccent = offline
+      ? undefined
+      : charging
+        ? this._config?.charging_color || undefined
+        : discharging
+          ? this._config?.discharging_color || undefined
+          : this._config?.idle_color || undefined;
+    const accent = b.color ?? stateAccent ?? this._socColor(soc);
     const active = !offline && (charging || discharging);
     const iconColor = offline ? COLORS.dim : accent;
     const iconOpacity = offline ? 0.6 : active ? 1 : 0.82;
@@ -331,7 +342,11 @@ export class BatteryArrayCard extends LitElement implements LovelaceCard {
       ? COLORS.muted
       : active
         ? accent
-        : COLORS.muted;
+        : stateAccent ?? COLORS.muted;
+    // Idle batteries can opt out of the state label entirely (e.g. when no
+    // charge/discharge sensors exist). Only the idle case is hidden.
+    const idle = !offline && !charging && !discharging;
+    const showState = !(idle && this._config?.hide_idle === true);
 
     const socColor = offline ? COLORS.muted : accent;
     const socText = offline ? "—" : String(Math.round(soc));
@@ -401,18 +416,28 @@ export class BatteryArrayCard extends LitElement implements LovelaceCard {
 
       <text
         x=${TEXT_X}
-        y=${y0 + 50}
+        y=${y0 + 44}
         style="fill: ${nameColor}"
         font-family=${FONT_SANS}
         font-size="22"
         letter-spacing="3"
         font-weight="700"
-      >${(b.name ?? "").toUpperCase()}<tspan
-          style="fill: ${stateColor}"
-          font-size="15"
-          letter-spacing="1.5"
-          font-weight="600"
-        > · ${stateLabel}</tspan></text>
+      >${(b.name ?? "").toUpperCase()}</text>
+      ${
+        showState
+          ? svg`
+              <text
+                x=${TEXT_X}
+                y=${y0 + 66}
+                style="fill: ${stateColor}"
+                font-family=${FONT_SANS}
+                font-size="13"
+                letter-spacing="2"
+                font-weight="600"
+              >${stateLabel}</text>
+            `
+          : svg``
+      }
 
       ${
         offline
@@ -420,7 +445,7 @@ export class BatteryArrayCard extends LitElement implements LovelaceCard {
           : svg`
               <rect
                 x=${TEXT_X}
-                y=${y0 + 64}
+                y=${y0 + 80}
                 width=${BAR_RIGHT - TEXT_X}
                 height="6"
                 rx="3"
@@ -431,7 +456,7 @@ export class BatteryArrayCard extends LitElement implements LovelaceCard {
                   ? svg`
                       <rect
                         x=${TEXT_X}
-                        y=${y0 + 64}
+                        y=${y0 + 80}
                         width=${fillRatio * (BAR_RIGHT - TEXT_X)}
                         height="6"
                         rx="3"
@@ -467,7 +492,7 @@ export class BatteryArrayCard extends LitElement implements LovelaceCard {
                 x=${VW - PAD_X}
                 y=${y0 + 82}
                 text-anchor="end"
-                style="fill: ${COLORS.sub}"
+                style="fill: ${accent}"
                 font-family=${FONT_MONO}
                 font-size="22"
                 font-weight="600"

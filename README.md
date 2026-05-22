@@ -71,6 +71,10 @@ batteries:
 | `type`              | string  | yes      | —       | `custom:battery-array-card`                                                |
 | `title`             | string  | no       | —       | Optional card header text.                                                 |
 | `demo_mode`         | boolean | no       | `false` | Render seeded fake values for previewing. Toggle off before going live.    |
+| `hide_idle`         | boolean | no       | `false` | Hide the `IDLE` state label when a battery has no charge/discharge flow. Useful when no charge/discharge sensors are configured. Other states are unaffected. |
+| `charging_color`    | string  | no       | auto    | Accent applied to **every** battery while charging (glyph, fill bar, SOC %, badge, label, wattage). A per-battery `color` still overrides; omit to use the SOC traffic-light. |
+| `discharging_color` | string  | no       | auto    | As `charging_color`, applied while discharging.                            |
+| `idle_color`        | string  | no       | auto    | As `charging_color`, applied while idle (no charge/discharge flow).        |
 | `tap_action`        | object  | no       | —       | Default tap action applied to battery rows.                                |
 | `hold_action`       | object  | no       | —       | Default hold action.                                                       |
 | `double_tap_action` | object  | no       | —       | Default double-tap action.                                                 |

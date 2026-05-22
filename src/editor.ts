@@ -17,6 +17,7 @@ const DEFAULT_COLOR = "#fbbf24";
 const CARD_SCHEMA = [
   { name: "title", selector: { text: {} } },
   { name: "demo_mode", selector: { boolean: {} } },
+  { name: "hide_idle", selector: { boolean: {} } },
   { name: "tap_action", selector: { ui_action: {} } },
   { name: "hold_action", selector: { ui_action: {} } },
   { name: "double_tap_action", selector: { ui_action: {} } },
@@ -65,6 +66,7 @@ export class BatteryArrayCardEditor
     const cardData = {
       title: this._config.title ?? "",
       demo_mode: this._config.demo_mode === true,
+      hide_idle: this._config.hide_idle === true,
       tap_action: this._config.tap_action,
       hold_action: this._config.hold_action,
       double_tap_action: this._config.double_tap_action,
@@ -79,6 +81,12 @@ export class BatteryArrayCardEditor
           .computeLabel=${this._cardLabel}
           @value-changed=${this._cardFormChanged}
         ></ha-form>
+
+        <div class="state-colors">
+          ${this._renderStateColor("charging_color", "Charging color", "#22c55e")}
+          ${this._renderStateColor("discharging_color", "Discharging color", "#f97316")}
+          ${this._renderStateColor("idle_color", "Idle color", "#9a9aa3")}
+        </div>
 
         ${batteries.length === 0
           ? html`<div class="hint">
@@ -183,6 +191,7 @@ export class BatteryArrayCardEditor
     const labels: Record<string, string> = {
       title: "Title (optional)",
       demo_mode: "Demo mode (preview with fake values)",
+      hide_idle: "Hide idle state label",
       tap_action: "Default tap action",
       hold_action: "Default hold action",
       double_tap_action: "Default double-tap action",
@@ -195,6 +204,7 @@ export class BatteryArrayCardEditor
       value: {
         title?: string;
         demo_mode?: boolean;
+        hide_idle?: boolean;
         tap_action?: ActionConfig;
         hold_action?: ActionConfig;
         double_tap_action?: ActionConfig;
@@ -212,6 +222,11 @@ export class BatteryArrayCardEditor
       next.demo_mode = true;
     } else {
       delete next.demo_mode;
+    }
+    if (v.hide_idle === true) {
+      next.hide_idle = true;
+    } else {
+      delete next.hide_idle;
     }
     if (isActiveAction(v.tap_action)) next.tap_action = v.tap_action;
     else delete next.tap_action;
@@ -265,6 +280,45 @@ export class BatteryArrayCardEditor
 
     batteries[i] = next;
     this._save({ ...this._config!, batteries });
+  }
+
+  private _renderStateColor(
+    key: "charging_color" | "discharging_color" | "idle_color",
+    label: string,
+    fallback: string,
+  ): TemplateResult {
+    const val = this._config?.[key];
+    return html`
+      <label class="color-row">
+        <span>${label}</span>
+        <input
+          type="color"
+          .value=${val ?? fallback}
+          @change=${(e: Event) =>
+            this._setCardColor(key, (e.target as HTMLInputElement).value)}
+        />
+        ${val
+          ? html`<button
+              class="clear"
+              title="Reset to default (SOC / per-battery)"
+              @click=${() => this._setCardColor(key, undefined)}
+            >reset</button>`
+          : nothing}
+      </label>
+    `;
+  }
+
+  private _setCardColor(
+    key: "charging_color" | "discharging_color" | "idle_color",
+    value: string | undefined,
+  ): void {
+    const next: BatteryArrayCardConfig = { ...this._config! };
+    if (value === undefined || value === "") {
+      delete next[key];
+    } else {
+      next[key] = value;
+    }
+    this._save(next);
   }
 
   private _setBatteryColor(i: number, value: string | undefined): void {
